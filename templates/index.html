@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Analyzer</title>
+</head>
+<body>
+
+    <h1>Password Strength Analyzer</h1>
+
+    <form method="POST">
+        <input type="text" name="password" placeholder="Enter password" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+        <hr>
+        <h2>Analysis Result</h2>
+
+        <p><strong>SHA-1 Hash:</strong> {{ result.hash }}</p>
+        <p><strong>Password Length:</strong> {{ result.length }}</p>
+        <p><strong>Entropy (Complexity):</strong> {{ result.entropy }}</p>
+
+        <p><strong>Breached:</strong> {{ result.breached }}</p>
+        <p><strong>Times Seen in Breach:</strong> {{ result.breach_count }}</p>
+
+        <p><strong>Strength Score:</strong> {{ result.strength_score }}</p>
+        <p><strong>Strength Level:</strong> {{ result.strength_label }}</p>
+        <p><strong>Risk Level:</strong> {{ result.risk_level }}</p>
+    {% endif %}
+
+</body>
+</html>

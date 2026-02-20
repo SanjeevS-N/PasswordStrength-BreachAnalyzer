@@ -1,32 +1,770 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Password Strength Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --bg: #020617;
+            --bg-soft: #020617;
+            --accent: #6366f1;
+            --accent-soft: rgba(99, 102, 241, 0.15);
+            --accent-strong: #4f46e5;
+            --text-primary: #e5e7eb;
+            --text-muted: #9ca3af;
+            --card-bg: rgba(15, 23, 42, 0.92);
+            --border-subtle: rgba(148, 163, 184, 0.25);
+            --danger: #f97373;
+            --danger-soft: rgba(248, 113, 113, 0.14);
+            --warn: #facc15;
+            --warn-soft: rgba(250, 204, 21, 0.14);
+            --ok: #22c55e;
+            --ok-soft: rgba(34, 197, 94, 0.14);
+            --shadow-soft: 0 28px 60px rgba(15, 23, 42, 0.75);
+            --radius-lg: 1.5rem;
+            --radius-pill: 999px;
+            --transition-fast: 160ms ease-out;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #4f46e5 0, transparent 55%),
+                        radial-gradient(circle at bottom right, #22c55e 0, transparent 60%),
+                        var(--bg-soft);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2.5rem 1rem;
+        }
+
+        .page-shell {
+            width: 100%;
+            max-width: 1120px;
+            position: relative;
+        }
+
+        .blur-orb {
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(60px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .blur-orb--purple {
+            width: 240px;
+            height: 240px;
+            background: #6366f1;
+            top: -60px;
+            left: -40px;
+        }
+
+        .blur-orb--green {
+            width: 260px;
+            height: 260px;
+            background: #22c55e;
+            bottom: -80px;
+            right: -60px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        @media (max-width: 880px) {
+            body {
+                padding-top: 1.75rem;
+            }
+            .layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.2rem 0.8rem 0.3rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: rgba(15, 23, 42, 0.8);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-label-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.9);
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 3vw, 2.6rem);
+            margin: 0 0 0.75rem;
+            line-height: 1.1;
+        }
+
+        .hero-title span {
+            background: linear-gradient(120deg, #6366f1, #22c55e);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            margin: 0 0 1.4rem;
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            max-width: 32rem;
+        }
+
+        .hero-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            margin: 0 0 2rem;
+            padding: 0;
+            list-style: none;
+        }
+
+        @media (max-width: 880px) {
+            .hero-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-highlight {
+            padding: 0.8rem 0.9rem;
+            border-radius: 0.9rem;
+            background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.22), transparent 70%),
+                        rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .hero-highlight span {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.1rem;
+        }
+
+        .hero-footnote {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            max-width: 30rem;
+        }
+
+        .tool-card {
+            backdrop-filter: blur(26px);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.92));
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-soft);
+            padding: 1.6rem 1.7rem 1.7rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card-gradient-ring {
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.45), rgba(34, 197, 94, 0.45)) border-box;
+            -webkit-mask:
+                linear-gradient(#000 0 0) padding-box,
+                linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .tool-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .tool-tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.7rem 0.3rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        form {
+            margin-bottom: 1.1rem;
+        }
+
+        .field-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .field-label span {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .field-label small {
+            font-size: 0.75rem;
+        }
+
+        .input-row {
+            position: relative;
+            margin-bottom: 0.6rem;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 0.7rem 2.8rem 0.7rem 0.8rem;
+            border-radius: 0.8rem;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition:
+                border-color var(--transition-fast),
+                box-shadow var(--transition-fast),
+                background var(--transition-fast),
+                transform 100ms ease-out;
+        }
+
+        input[type="password"]::placeholder {
+            color: rgba(148, 163, 184, 0.8);
+        }
+
+        input[type="password"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.4);
+            background: rgba(15, 23, 42, 0.96);
+            transform: translateY(-0.5px);
+        }
+
+        .toggle-visibility {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            padding: 0.2rem 0.55rem;
+            font-size: 0.73rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.9);
+            transition:
+                background var(--transition-fast),
+                border-color var(--transition-fast),
+                color var(--transition-fast),
+                transform 100ms ease-out;
+        }
+
+        .toggle-visibility:hover {
+            color: var(--text-primary);
+            background: rgba(15, 23, 42, 0.95);
+            border-color: rgba(148, 163, 184, 0.6);
+            transform: translateY(-50%) translateY(-0.4px);
+        }
+
+        .strength-meter {
+            margin: 0.4rem 0 0.6rem;
+        }
+
+        .strength-bar {
+            height: 0.35rem;
+            border-radius: 999px;
+            background: rgba(30, 64, 175, 0.65);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .strength-bar-fill {
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #f97373, #facc15, #22c55e);
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+            transition: width 200ms ease-out, opacity 200ms ease-out;
+            opacity: 0;
+        }
+
+        .strength-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .strength-label strong {
+            color: var(--text-primary);
+        }
+
+        .analyze-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 0.3rem;
+        }
+
+        .note-inline {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        button[type="submit"] {
+            border: none;
+            border-radius: 0.9rem;
+            padding: 0.58rem 1.25rem;
+            background: radial-gradient(circle at top left, #818cf8, #4f46e5);
+            color: white;
+            font-weight: 600;
+            font-size: 0.87rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            box-shadow: 0 16px 35px rgba(79, 70, 229, 0.55);
+            transform: translateY(0);
+            transition:
+                transform 120ms ease-out,
+                box-shadow 120ms ease-out,
+                filter 120ms ease-out,
+                background 160ms ease-out;
+        }
+
+        button[type="submit"]::after {
+            content: "→";
+            font-size: 0.8rem;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-1px) translateZ(0);
+            box-shadow: 0 22px 40px rgba(79, 70, 229, 0.75);
+            filter: saturate(1.1);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0.3px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.6);
+        }
+
+        /* Results */
+
+        .results-shell {
+            margin-top: 0.4rem;
+            border-top: 1px dashed rgba(55, 65, 81, 0.7);
+            padding-top: 0.9rem;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 0.7rem;
+        }
+
+        .results-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .results-summary {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .results-summary strong {
+            color: var(--text-primary);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.18rem 0.65rem 0.24rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.75rem;
+            border: 1px solid transparent;
+        }
+
+        .pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+        }
+
+        .pill--danger {
+            background: var(--danger-soft);
+            border-color: rgba(248, 113, 113, 0.5);
+            color: #fecaca;
+        }
+
+        .pill--danger .pill-dot {
+            background: var(--danger);
+            box-shadow: 0 0 10px rgba(248, 113, 113, 0.9);
+        }
+
+        .pill--warn {
+            background: var(--warn-soft);
+            border-color: rgba(250, 204, 21, 0.5);
+            color: #fef9c3;
+        }
+
+        .pill--warn .pill-dot {
+            background: var(--warn);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.9);
+        }
+
+        .pill--ok {
+            background: var(--ok-soft);
+            border-color: rgba(34, 197, 94, 0.5);
+            color: #bbf7d0;
+        }
+
+        .pill--ok .pill-dot {
+            background: var(--ok);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem;
+        }
+
+        @media (max-width: 600px) {
+            .results-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .result-card {
+            padding: 0.65rem 0.75rem;
+            border-radius: 0.9rem;
+            background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.3), transparent 70%),
+                        rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.32);
+            font-size: 0.8rem;
+            animation: fadeInUp 260ms ease-out forwards;
+        }
+
+        .result-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.18rem;
+        }
+
+        .result-value {
+            font-weight: 500;
+            color: var(--text-primary);
+            word-break: break-all;
+        }
+
+        .result-subtext {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .code-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.12rem 0.45rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.72rem;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(55, 65, 81, 0.8);
+            color: rgba(209, 213, 219, 0.95);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
 </head>
 <body>
+<div class="page-shell">
+    <div class="blur-orb blur-orb--purple"></div>
+    <div class="blur-orb blur-orb--green"></div>
 
-    <h1>Password Strength Analyzer</h1>
+    <div class="layout">
+        <!-- Left: Hero / explanation -->
+        <section class="hero">
+            <div class="hero-label">
+                <span class="hero-label-dot"></span>
+                Real-time password insights
+            </div>
 
-    <form method="POST">
-        <input type="text" name="password" placeholder="Enter password" required>
-        <button type="submit">Analyze</button>
-    </form>
+            <h1 class="hero-title">
+                Analyze your <span>password strength</span> like a pro.
+            </h1>
 
-    {% if result %}
-        <hr>
-        <h2>Analysis Result</h2>
+            <p class="hero-subtitle">
+                Get an instant view of entropy, length, and breach exposure in a single, visually clear dashboard.
+                Built for people who care about how strong their passwords really are.
+            </p>
 
-        <p><strong>SHA-1 Hash:</strong> {{ result.hash }}</p>
-        <p><strong>Password Length:</strong> {{ result.length }}</p>
-        <p><strong>Entropy (Complexity):</strong> {{ result.entropy }}</p>
+            <ul class="hero-highlights">
+                <li class="hero-highlight">
+                    <span>Entropy & structure</span>
+                    See how complex your password actually is, not just “weak” or “strong”.
+                </li>
+                <li class="hero-highlight">
+                    <span>Breach visibility</span>
+                    Understand how many times a password has appeared in public breach datasets.
+                </li>
+                <li class="hero-highlight">
+                    <span>Clear risk labels</span>
+                    Strength scores, risk levels, and a breakdown you can actually act on.
+                </li>
+                <li class="hero-highlight">
+                    <span>No sign‑up required</span>
+                    Just paste or type a candidate password and analyze in seconds.
+                </li>
+            </ul>
 
-        <p><strong>Breached:</strong> {{ result.breached }}</p>
-        <p><strong>Times Seen in Breach:</strong> {{ result.breach_count }}</p>
+            <p class="hero-footnote">
+                Tip: Test patterns or sample passwords you might use, then apply what you learn to your actual accounts.
+            </p>
+        </section>
 
-        <p><strong>Strength Score:</strong> {{ result.strength_score }}</p>
-        <p><strong>Strength Level:</strong> {{ result.strength_label }}</p>
-        <p><strong>Risk Level:</strong> {{ result.risk_level }}</p>
-    {% endif %}
+        <!-- Right: Tool card -->
+        <section class="tool-card">
+            <div class="tool-card-gradient-ring" aria-hidden="true"></div>
 
+            <header class="tool-header">
+                <h2 class="tool-title">Password Strength Analyzer</h2>
+                <div class="tool-tag">Instant analysis • Visual feedback</div>
+            </header>
+
+            <form method="POST" novalidate>
+                <div class="field-label">
+                    <span>Password</span>
+                    <small>We only analyze what you enter here.</small>
+                </div>
+
+                <div class="input-row">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Type or paste a password to analyze"
+                        required
+                        autocomplete="off"
+                        spellcheck="false"
+                        autocapitalize="off"
+                    >
+                    <button type="button" class="toggle-visibility" id="toggle-visibility">
+                        Show
+                    </button>
+                </div>
+
+                <div class="strength-meter">
+                    <div class="strength-bar" aria-hidden="true">
+                        <div class="strength-bar-fill" id="strength-bar-fill"></div>
+                    </div>
+                    <div class="strength-label" id="live-strength-label">
+                        Start typing to see live strength feedback.
+                    </div>
+                </div>
+
+                <div class="analyze-row">
+                    <p class="note-inline">
+                        Hit analyze for full entropy, breach count, and risk breakdown.
+                    </p>
+                    <button type="submit">Analyze</button>
+                </div>
+            </form>
+
+            {% if result %}
+                {% set risk = result.risk_level %}
+
+                {# Decide pill class based on risk #}
+                {% if risk == 'High' %}
+                    {% set pill_class = 'pill--danger' %}
+                {% elif risk == 'Medium' %}
+                    {% set pill_class = 'pill--warn' %}
+                {% else %}
+                    {% set pill_class = 'pill--ok' %}
+                {% endif %}
+
+                <section class="results-shell" aria-live="polite" aria-atomic="true">
+                    <header class="results-header">
+                        <div>
+                            <h3 class="results-title">Analysis Result</h3>
+                            <p class="results-summary">
+                                Overall strength: <strong>{{ result.strength_label }}</strong> —
+                                risk level: <strong>{{ result.risk_level }}</strong>.
+                            </p>
+                        </div>
+
+                        <div class="pill {{ pill_class }}">
+                            <span class="pill-dot"></span>
+                            <span>{{ risk }} risk</span>
+                        </div>
+                    </header>
+
+                    <div class="results-grid">
+                        <article class="result-card">
+                            <div class="result-label">Breach status</div>
+                            <div class="result-value">
+                                {% if result.breached %}
+                                    Appears in breach datasets
+                                {% else %}
+                                    Not found in breach datasets
+                                {% endif %}
+                            </div>
+                            <div class="result-subtext">
+                                Seen <strong>{{ result.breach_count }}</strong> time(s) in known breaches.
+                            </div>
+                        </article>
+
+                        <article class="result-card">
+                            <div class="result-label">Length</div>
+                            <div class="result-value">{{ result.length }} characters</div>
+                            <div class="result-subtext">
+                                Longer passwords (ideally 14+ characters) resist guessing attacks better.
+                            </div>
+                        </article>
+
+                        <article class="result-card">
+                            <div class="result-label">Entropy (complexity)</div>
+                            <div class="result-value">{{ result.entropy }} bits</div>
+                            <div class="result-subtext">
+                                Higher entropy means more combinations an attacker must try.
+                            </div>
+                        </article>
+
+                        <article class="result-card">
+                            <div class="result-label">Score & label</div>
+                            <div class="result-value">
+                                Score {{ result.strength_score }} — {{ result.strength_label }}
+                            </div>
+                            <div class="result-subtext">
+                                Combines length, character variety, and breach data into one summary.
+                            </div>
+                        </article>
+
+                        <article class="result-card" style="grid-column: 1 / -1;">
+                            <div class="result-label">SHA‑1 hash</div>
+                            <div class="result-value">
+                                <span class="code-chip">{{ result.hash }}</span>
+                            </div>
+                            <div class="result-subtext">
+                                Technical detail: representation of your password as a fixed-length hash.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            {% endif %}
+        </section>
+    </div>
+</div>
+
+<script>
+    // UI only: show/hide password & basic live strength visualization
+    const passwordInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('toggle-visibility');
+    const strengthFill = document.getElementById('strength-bar-fill');
+    const liveLabel = document.getElementById('live-strength-label');
+
+    if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+            toggleBtn.textContent = isPassword ? 'Hide' : 'Show';
+        });
+
+        passwordInput.addEventListener('input', () => {
+            const value = passwordInput.value || '';
+            let score = 0;
+
+            if (value.length >= 6) score++;
+            if (value.length >= 10) score++;
+            if (value.length >= 14) score++;
+            if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score++;
+            if (/\d/.test(value)) score++;
+            if (/[^A-Za-z0-9]/.test(value)) score++;
+
+            const clampedScore = Math.min(score, 5);
+            const percent = (clampedScore / 5) * 100;
+
+            if (!value) {
+                strengthFill.style.opacity = '0';
+                strengthFill.style.width = '0';
+                liveLabel.textContent = 'Start typing to see live strength feedback.';
+                return;
+            }
+
+            strengthFill.style.opacity = '1';
+            strengthFill.style.width = percent + '%';
+
+            if (clampedScore <= 1) {
+                liveLabel.innerHTML = '<strong>Very weak.</strong> Add length and mix upper, lower, numbers, and symbols.';
+            } else if (clampedScore === 2) {
+                liveLabel.innerHTML = '<strong>Weak.</strong> Better than nothing, but easy to guess. Aim for 12+ chars.';
+            } else if (clampedScore === 3) {
+                liveLabel.innerHTML = '<strong>Fair.</strong> Okay for low‑risk use, but can be improved.';
+            } else if (clampedScore === 4) {
+                liveLabel.innerHTML = '<strong>Strong.</strong> Solid choice, especially if unique to one account.';
+            } else {
+                liveLabel.innerHTML = '<strong>Very strong.</strong> Long, complex, and resilient.';
+            }
+        });
+    }
+</script>
 </body>
 </html>

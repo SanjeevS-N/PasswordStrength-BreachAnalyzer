@@ -2,7 +2,7 @@ import re
 import math
 import hashlib
 import requests
-
+import datetime
 
 # ---------------- BASIC CHECKS ----------------
 
@@ -104,6 +104,7 @@ def analyze_password(password):
     score = strength_score(password, entropy, breached)
     label = strength_label(score)
     risk = risk_level(breached, entropy)
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     return {
         "hash": hashed,
@@ -113,5 +114,6 @@ def analyze_password(password):
         "breach_count": breach_count,
         "strength_score": score,
         "strength_label": label,
-        "risk_level": risk
+        "risk_level": risk,
+	"timestamp": timestamp
     }

@@ -170,6 +170,17 @@
             max-width: 30rem;
         }
 
+        .code-chip-inline {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.08rem 0.35rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.7rem;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(55, 65, 81, 0.7);
+            color: rgba(209, 213, 219, 0.95);
+        }
+
         /* Tool Card */
         .tool-card {
             backdrop-filter: blur(26px);
@@ -313,12 +324,70 @@
 
         .strength-label strong { color: var(--text-primary); }
 
+        /* Requirements (your is_strong rules) */
+        .requirements {
+            margin-top: 0.55rem;
+        }
+
+        .requirements-header {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .requirements-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.35rem 0.75rem;
+        }
+
+        @media (max-width: 600px) {
+            .requirements-list {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .requirement-indicator {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            background: transparent;
+            box-shadow: none;
+            transition: all 120ms ease-out;
+        }
+
+        .requirement-text {
+            transition: color 120ms ease-out;
+        }
+
+        .requirement-item--met .requirement-indicator {
+            background: #22c55e;
+            border-color: rgba(34, 197, 94, 0.9);
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+        }
+
+        .requirement-item--met .requirement-text {
+            color: var(--text-primary);
+        }
+
         .analyze-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 0.8rem;
-            margin-top: 0.3rem;
+            margin-top: 0.6rem;
         }
 
         .note-inline { font-size: 0.76rem; color: var(--text-muted); }
@@ -504,7 +573,7 @@
 
             <p class="hero-subtitle">
                 Get an instant view of entropy, length, and breach exposure in a clean, modern dashboard.
-                This live bar is only UI feedback; your real result still comes from your backend after you click Analyze.
+                The live meter and rule indicators are UI helpers only — the real analysis still comes from your backend.
             </p>
 
             <ul class="hero-highlights">
@@ -513,12 +582,12 @@
                     Penalizes common passwords, sequences, and predictable patterns.
                 </li>
                 <li class="hero-highlight">
-                    <span>Clear breakdown</span>
-                    Your backend values are shown exactly as returned (hash, entropy, breach count, score).
+                    <span>Rule fulfillment view</span>
+                    See if your password meets your own strong‑password rules in real time.
                 </li>
                 <li class="hero-highlight">
-                    <span>Responsive design</span>
-                    Looks good on desktop, tablet, and mobile screens.
+                    <span>Clear breakdown</span>
+                    Your backend values are shown exactly as returned (hash, entropy, breach count, score).
                 </li>
                 <li class="hero-highlight">
                     <span>Polished UI</span>
@@ -527,7 +596,9 @@
             </ul>
 
             <p class="hero-footnote">
-                Tip: Avoid predictable patterns like <span class="code-chip">password123</span>, <span class="code-chip">qwerty</span>, or repeated characters.
+                Tip: Avoid predictable patterns like
+                <span class="code-chip-inline">password123</span> or
+                <span class="code-chip-inline">qwerty</span>, and use longer, unique passphrases.
             </p>
         </section>
 
@@ -569,9 +640,38 @@
                     </div>
                 </div>
 
+                <!-- Requirement indicators (mirror of your is_strong rules) -->
+                <div class="requirements">
+                    <div class="requirements-header">
+                        Password rules helper (not enforced; Analyze works regardless):
+                    </div>
+                    <ul class="requirements-list">
+                        <li class="requirement-item" data-req="length">
+                            <span class="requirement-indicator"></span>
+                            <span class="requirement-text">At least 8 characters</span>
+                        </li>
+                        <li class="requirement-item" data-req="lower">
+                            <span class="requirement-indicator"></span>
+                            <span class="requirement-text">Contains a lowercase letter (a–z)</span>
+                        </li>
+                        <li class="requirement-item" data-req="upper">
+                            <span class="requirement-indicator"></span>
+                            <span class="requirement-text">Contains an uppercase letter (A–Z)</span>
+                        </li>
+                        <li class="requirement-item" data-req="digit">
+                            <span class="requirement-indicator"></span>
+                            <span class="requirement-text">Contains a digit (0–9)</span>
+                        </li>
+                        <li class="requirement-item" data-req="special">
+                            <span class="requirement-indicator"></span>
+                            <span class="requirement-text">Contains at least 2 special characters (!@#$…)</span>
+                        </li>
+                    </ul>
+                </div>
+
                 <div class="analyze-row">
                     <p class="note-inline">
-                        Live bar is UI-only. Click Analyze for backend results.
+                        Live bar and rules are helpers only. Click Analyze for backend results.
                     </p>
                     <button type="submit">Analyze</button>
                 </div>
@@ -667,7 +767,7 @@
     ];
 
     // ----------------------------
-    // Pattern helpers
+    // Pattern helpers (for UI-only strength bar)
     // ----------------------------
     function isCommonPassword(pwd) {
         return commonPasswords.includes((pwd || "").toLowerCase());
@@ -689,7 +789,6 @@
     }
 
     function hasSequentialChars(pwd) {
-        // 3+ sequential chars anywhere: abc, 123, cba, 321
         const s = pwd || "";
         let asc = 0, desc = 0;
         for (let i = 0; i < s.length - 1; i++) {
@@ -702,7 +801,6 @@
     }
 
     function isWordPlusNumbers(pwd) {
-        // e.g., password123, hello2024, 123hello
         const s = pwd || "";
         return /^[a-zA-Z]{3,}\d{1,4}$/.test(s) || /^\d{1,4}[a-zA-Z]{3,}$/.test(s);
     }
@@ -714,7 +812,7 @@
     }
 
     // ----------------------------
-    // Live strength (UI-only)
+    // Live strength (UI-only, separate from backend)
     // ----------------------------
     function calculateLiveStrength(pwd) {
         const s = pwd || "";
@@ -729,7 +827,6 @@
             };
         }
 
-        // Hard stop for very common passwords
         if (isCommonPassword(s)) {
             return {
                 score: 0,
@@ -742,7 +839,7 @@
 
         let score = 0;
 
-        // Length (big weight)
+        // Length
         if (s.length >= 8) score += 1;
         if (s.length >= 10) score += 1;
         if (s.length >= 12) score += 1;
@@ -765,7 +862,6 @@
         if (variety >= 3) score += 1;
         if (variety === 4) score += 1;
 
-        // Penalties for predictable patterns
         const penalties = [];
         if (hasKeyboardPattern(s)) { score -= 3; penalties.push("keyboard pattern"); }
         if (hasSequentialChars(s)) { score -= 2; penalties.push("sequential characters"); }
@@ -774,7 +870,6 @@
         if (isAllSameCase(s) && s.length < 14) { score -= 1; penalties.push("no mixed case"); }
         if (s.length < 8) { score -= 2; penalties.push("too short"); }
 
-        // Clamp
         const maxScore = 8;
         const clamped = Math.min(Math.max(score, 0), maxScore);
         const percent = Math.max(6, (clamped / maxScore) * 100);
@@ -811,6 +906,40 @@
     }
 
     // ----------------------------
+    // Requirement checks (mirror your is_strong rules)
+    // Python:
+    // len >= 8
+    // has [a-z]
+    // has [A-Z]
+    // has \d
+    // len(re.findall(r"[^\w\s]", password)) >= 2
+    // ----------------------------
+    function checkRequirements(pwd) {
+        const s = pwd || "";
+        const specials = s.match(/[^\w\s]/g) || [];
+        return {
+            length: s.length >= 8,
+            lower: /[a-z]/.test(s),
+            upper: /[A-Z]/.test(s),
+            digit: /\d/.test(s),
+            special: specials.length >= 2
+        };
+    }
+
+    function updateRequirementIndicators(pwd) {
+        const status = checkRequirements(pwd);
+        const items = document.querySelectorAll(".requirement-item");
+        items.forEach(item => {
+            const key = item.getAttribute("data-req");
+            if (status[key]) {
+                item.classList.add("requirement-item--met");
+            } else {
+                item.classList.remove("requirement-item--met");
+            }
+        });
+    }
+
+    // ----------------------------
     // DOM wiring
     // ----------------------------
     const passwordInput = document.getElementById("password");
@@ -828,21 +957,25 @@
 
     if (passwordInput && strengthFill && liveLabel) {
         passwordInput.addEventListener("input", () => {
-            const r = calculateLiveStrength(passwordInput.value);
+            const value = passwordInput.value || "";
+            const r = calculateLiveStrength(value);
 
-            if (!passwordInput.value) {
+            if (!value) {
                 strengthFill.style.opacity = "0";
                 strengthFill.style.width = "0";
+                strengthFill.style.background = r.bar;
                 liveLabel.textContent = r.message;
+                updateRequirementIndicators("");
                 return;
             }
 
             strengthFill.style.opacity = "1";
             strengthFill.style.width = r.percent + "%";
             strengthFill.style.background = r.bar;
-
-            // UI message only (does not change your backend results)
             liveLabel.innerHTML = "<strong>" + r.label + ".</strong> " + r.message;
+
+            // Update rule indicators (UI only, does not affect backend)
+            updateRequirementIndicators(value);
         });
     }
 </script>

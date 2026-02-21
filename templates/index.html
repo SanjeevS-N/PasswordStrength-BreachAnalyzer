@@ -10,11 +10,8 @@
             --bg: #020617;
             --bg-soft: #020617;
             --accent: #6366f1;
-            --accent-soft: rgba(99, 102, 241, 0.15);
-            --accent-strong: #4f46e5;
             --text-primary: #e5e7eb;
             --text-muted: #9ca3af;
-            --card-bg: rgba(15, 23, 42, 0.92);
             --border-subtle: rgba(148, 163, 184, 0.25);
             --danger: #f97373;
             --danger-soft: rgba(248, 113, 113, 0.14);
@@ -28,16 +25,15 @@
             --transition-fast: 160ms ease-out;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: radial-gradient(circle at top left, #4f46e5 0, transparent 55%),
-                        radial-gradient(circle at bottom right, #22c55e 0, transparent 60%),
-                        var(--bg-soft);
+            background:
+                radial-gradient(circle at top left, #4f46e5 0, transparent 55%),
+                radial-gradient(circle at bottom right, #22c55e 0, transparent 60%),
+                var(--bg-soft);
             color: var(--text-primary);
             min-height: 100vh;
             display: flex;
@@ -83,14 +79,11 @@
         }
 
         @media (max-width: 880px) {
-            body {
-                padding-top: 1.75rem;
-            }
-            .layout {
-                grid-template-columns: minmax(0, 1fr);
-            }
+            body { padding-top: 1.75rem; }
+            .layout { grid-template-columns: minmax(0, 1fr); }
         }
 
+        /* Hero */
         .hero {
             display: flex;
             flex-direction: column;
@@ -150,16 +143,15 @@
         }
 
         @media (max-width: 880px) {
-            .hero-highlights {
-                grid-template-columns: 1fr;
-            }
+            .hero-highlights { grid-template-columns: 1fr; }
         }
 
         .hero-highlight {
             padding: 0.8rem 0.9rem;
             border-radius: 0.9rem;
-            background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.22), transparent 70%),
-                        rgba(15, 23, 42, 0.85);
+            background:
+                radial-gradient(circle at top left, rgba(99, 102, 241, 0.22), transparent 70%),
+                rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(148, 163, 184, 0.25);
             font-size: 0.8rem;
             color: var(--text-muted);
@@ -178,6 +170,7 @@
             max-width: 30rem;
         }
 
+        /* Tool Card */
         .tool-card {
             backdrop-filter: blur(26px);
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.92));
@@ -212,10 +205,7 @@
             margin-bottom: 1.2rem;
         }
 
-        .tool-title {
-            font-size: 1.05rem;
-            font-weight: 600;
-        }
+        .tool-title { font-size: 1.05rem; font-weight: 600; }
 
         .tool-tag {
             font-size: 0.75rem;
@@ -226,9 +216,7 @@
             background: rgba(15, 23, 42, 0.85);
         }
 
-        form {
-            margin-bottom: 1.1rem;
-        }
+        form { margin-bottom: 1.1rem; }
 
         .field-label {
             display: flex;
@@ -239,21 +227,12 @@
             color: var(--text-muted);
         }
 
-        .field-label span {
-            color: var(--text-primary);
-            font-weight: 500;
-        }
+        .field-label span { color: var(--text-primary); font-weight: 500; }
+        .field-label small { font-size: 0.75rem; }
 
-        .field-label small {
-            font-size: 0.75rem;
-        }
+        .input-row { position: relative; margin-bottom: 0.6rem; }
 
-        .input-row {
-            position: relative;
-            margin-bottom: 0.6rem;
-        }
-
-        input[type="password"] {
+        input[type="password"], input[type="text"] {
             width: 100%;
             padding: 0.7rem 2.8rem 0.7rem 0.8rem;
             border-radius: 0.8rem;
@@ -268,11 +247,11 @@
                 transform 100ms ease-out;
         }
 
-        input[type="password"]::placeholder {
+        input[type="password"]::placeholder, input[type="text"]::placeholder {
             color: rgba(148, 163, 184, 0.8);
         }
 
-        input[type="password"]:focus {
+        input[type="password"]:focus, input[type="text"]:focus {
             outline: none;
             border-color: var(--accent);
             box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.4);
@@ -306,9 +285,7 @@
             transform: translateY(-50%) translateY(-0.4px);
         }
 
-        .strength-meter {
-            margin: 0.4rem 0 0.6rem;
-        }
+        .strength-meter { margin: 0.4rem 0 0.6rem; }
 
         .strength-bar {
             height: 0.35rem;
@@ -323,8 +300,8 @@
             width: 0;
             border-radius: inherit;
             background: linear-gradient(90deg, #f97373, #facc15, #22c55e);
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
-            transition: width 200ms ease-out, opacity 200ms ease-out;
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+            transition: width 200ms ease-out, opacity 200ms ease-out, background 200ms ease-out;
             opacity: 0;
         }
 
@@ -334,9 +311,7 @@
             margin-top: 0.25rem;
         }
 
-        .strength-label strong {
-            color: var(--text-primary);
-        }
+        .strength-label strong { color: var(--text-primary); }
 
         .analyze-row {
             display: flex;
@@ -346,10 +321,7 @@
             margin-top: 0.3rem;
         }
 
-        .note-inline {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
+        .note-inline { font-size: 0.76rem; color: var(--text-muted); }
 
         button[type="submit"] {
             border: none;
@@ -374,10 +346,7 @@
                 background 160ms ease-out;
         }
 
-        button[type="submit"]::after {
-            content: "→";
-            font-size: 0.8rem;
-        }
+        button[type="submit"]::after { content: "→"; font-size: 0.8rem; }
 
         button[type="submit"]:hover {
             transform: translateY(-1px) translateZ(0);
@@ -391,7 +360,6 @@
         }
 
         /* Results */
-
         .results-shell {
             margin-top: 0.4rem;
             border-top: 1px dashed rgba(55, 65, 81, 0.7);
@@ -406,10 +374,7 @@
             margin-bottom: 0.7rem;
         }
 
-        .results-title {
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
+        .results-title { font-size: 0.9rem; font-weight: 600; }
 
         .results-summary {
             font-size: 0.83rem;
@@ -417,9 +382,7 @@
             margin-bottom: 0.2rem;
         }
 
-        .results-summary strong {
-            color: var(--text-primary);
-        }
+        .results-summary strong { color: var(--text-primary); }
 
         .pill {
             display: inline-flex;
@@ -431,18 +394,13 @@
             border: 1px solid transparent;
         }
 
-        .pill-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 999px;
-        }
+        .pill-dot { width: 7px; height: 7px; border-radius: 999px; }
 
         .pill--danger {
             background: var(--danger-soft);
             border-color: rgba(248, 113, 113, 0.5);
             color: #fecaca;
         }
-
         .pill--danger .pill-dot {
             background: var(--danger);
             box-shadow: 0 0 10px rgba(248, 113, 113, 0.9);
@@ -453,7 +411,6 @@
             border-color: rgba(250, 204, 21, 0.5);
             color: #fef9c3;
         }
-
         .pill--warn .pill-dot {
             background: var(--warn);
             box-shadow: 0 0 10px rgba(250, 204, 21, 0.9);
@@ -464,7 +421,6 @@
             border-color: rgba(34, 197, 94, 0.5);
             color: #bbf7d0;
         }
-
         .pill--ok .pill-dot {
             background: var(--ok);
             box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
@@ -477,16 +433,15 @@
         }
 
         @media (max-width: 600px) {
-            .results-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
+            .results-grid { grid-template-columns: minmax(0, 1fr); }
         }
 
         .result-card {
             padding: 0.65rem 0.75rem;
             border-radius: 0.9rem;
-            background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.3), transparent 70%),
-                        rgba(15, 23, 42, 0.9);
+            background:
+                radial-gradient(circle at top left, rgba(30, 64, 175, 0.3), transparent 70%),
+                rgba(15, 23, 42, 0.9);
             border: 1px solid rgba(148, 163, 184, 0.32);
             font-size: 0.8rem;
             animation: fadeInUp 260ms ease-out forwards;
@@ -524,24 +479,19 @@
         }
 
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(4px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
+
 <body>
 <div class="page-shell">
     <div class="blur-orb blur-orb--purple"></div>
     <div class="blur-orb blur-orb--green"></div>
 
     <div class="layout">
-        <!-- Left: Hero / explanation -->
+        <!-- Left: Hero -->
         <section class="hero">
             <div class="hero-label">
                 <span class="hero-label-dot"></span>
@@ -553,35 +503,35 @@
             </h1>
 
             <p class="hero-subtitle">
-                Get an instant view of entropy, length, and breach exposure in a single, visually clear dashboard.
-                Built for people who care about how strong their passwords really are.
+                Get an instant view of entropy, length, and breach exposure in a clean, modern dashboard.
+                This live bar is only UI feedback; your real result still comes from your backend after you click Analyze.
             </p>
 
             <ul class="hero-highlights">
                 <li class="hero-highlight">
-                    <span>Entropy & structure</span>
-                    See how complex your password actually is, not just “weak” or “strong”.
+                    <span>Smarter live meter</span>
+                    Penalizes common passwords, sequences, and predictable patterns.
                 </li>
                 <li class="hero-highlight">
-                    <span>Breach visibility</span>
-                    Understand how many times a password has appeared in public breach datasets.
+                    <span>Clear breakdown</span>
+                    Your backend values are shown exactly as returned (hash, entropy, breach count, score).
                 </li>
                 <li class="hero-highlight">
-                    <span>Clear risk labels</span>
-                    Strength scores, risk levels, and a breakdown you can actually act on.
+                    <span>Responsive design</span>
+                    Looks good on desktop, tablet, and mobile screens.
                 </li>
                 <li class="hero-highlight">
-                    <span>No sign‑up required</span>
-                    Just paste or type a candidate password and analyze in seconds.
+                    <span>Polished UI</span>
+                    Strong visual hierarchy, depth, and subtle motion.
                 </li>
             </ul>
 
             <p class="hero-footnote">
-                Tip: Test patterns or sample passwords you might use, then apply what you learn to your actual accounts.
+                Tip: Avoid predictable patterns like <span class="code-chip">password123</span>, <span class="code-chip">qwerty</span>, or repeated characters.
             </p>
         </section>
 
-        <!-- Right: Tool card -->
+        <!-- Right: Tool -->
         <section class="tool-card">
             <div class="tool-card-gradient-ring" aria-hidden="true"></div>
 
@@ -593,7 +543,7 @@
             <form method="POST" novalidate>
                 <div class="field-label">
                     <span>Password</span>
-                    <small>We only analyze what you enter here.</small>
+                    <small>Type/paste then analyze.</small>
                 </div>
 
                 <div class="input-row">
@@ -607,9 +557,7 @@
                         spellcheck="false"
                         autocapitalize="off"
                     >
-                    <button type="button" class="toggle-visibility" id="toggle-visibility">
-                        Show
-                    </button>
+                    <button type="button" class="toggle-visibility" id="toggle-visibility">Show</button>
                 </div>
 
                 <div class="strength-meter">
@@ -623,7 +571,7 @@
 
                 <div class="analyze-row">
                     <p class="note-inline">
-                        Hit analyze for full entropy, breach count, and risk breakdown.
+                        Live bar is UI-only. Click Analyze for backend results.
                     </p>
                     <button type="submit">Analyze</button>
                 </div>
@@ -632,7 +580,6 @@
             {% if result %}
                 {% set risk = result.risk_level %}
 
-                {# Decide pill class based on risk #}
                 {% if risk == 'High' %}
                     {% set pill_class = 'pill--danger' %}
                 {% elif risk == 'Medium' %}
@@ -675,17 +622,13 @@
                         <article class="result-card">
                             <div class="result-label">Length</div>
                             <div class="result-value">{{ result.length }} characters</div>
-                            <div class="result-subtext">
-                                Longer passwords (ideally 14+ characters) resist guessing attacks better.
-                            </div>
+                            <div class="result-subtext">Longer passwords (14+ chars) are usually stronger.</div>
                         </article>
 
                         <article class="result-card">
                             <div class="result-label">Entropy (complexity)</div>
                             <div class="result-value">{{ result.entropy }} bits</div>
-                            <div class="result-subtext">
-                                Higher entropy means more combinations an attacker must try.
-                            </div>
+                            <div class="result-subtext">Higher entropy generally means harder to guess.</div>
                         </article>
 
                         <article class="result-card">
@@ -693,19 +636,13 @@
                             <div class="result-value">
                                 Score {{ result.strength_score }} — {{ result.strength_label }}
                             </div>
-                            <div class="result-subtext">
-                                Combines length, character variety, and breach data into one summary.
-                            </div>
+                            <div class="result-subtext">Your backend score/label (unchanged).</div>
                         </article>
 
                         <article class="result-card" style="grid-column: 1 / -1;">
                             <div class="result-label">SHA‑1 hash</div>
-                            <div class="result-value">
-                                <span class="code-chip">{{ result.hash }}</span>
-                            </div>
-                            <div class="result-subtext">
-                                Technical detail: representation of your password as a fixed-length hash.
-                            </div>
+                            <div class="result-value"><span class="code-chip">{{ result.hash }}</span></div>
+                            <div class="result-subtext">Technical detail shown as returned by your backend.</div>
                         </article>
                     </div>
                 </section>
@@ -715,54 +652,197 @@
 </div>
 
 <script>
-    // UI only: show/hide password & basic live strength visualization
-    const passwordInput = document.getElementById('password');
-    const toggleBtn = document.getElementById('toggle-visibility');
-    const strengthFill = document.getElementById('strength-bar-fill');
-    const liveLabel = document.getElementById('live-strength-label');
+    // ----------------------------
+    // Common passwords list (small)
+    // ----------------------------
+    const commonPasswords = [
+        "password","123456","12345678","qwerty","abc123","monkey","letmein","dragon","111111",
+        "baseball","iloveyou","trustno1","sunshine","master","welcome","shadow","football",
+        "jesus","michael","ninja","mustang","password1","123456789","admin","1234567890",
+        "000000","qwertyuiop","qwerty123","princess","azerty","login","passw0rd","pass123",
+        "starwars","summer","batman","donald","696969","hunter","superman","charlie","whatever",
+        "computer","jordan","pepper","chelsea","secret","freedom","pokemon","test","test123",
+        "admin123","root","toor","guest","changeme","love","money","asdfghjkl","zxcvbnm","qazwsx",
+        "password123","letmein123","welcome1","football1","baseball1","iloveyou1","princess1"
+    ];
+
+    // ----------------------------
+    // Pattern helpers
+    // ----------------------------
+    function isCommonPassword(pwd) {
+        return commonPasswords.includes((pwd || "").toLowerCase());
+    }
+
+    function hasKeyboardPattern(pwd) {
+        const patterns = [
+            "qwerty","qwertyuiop","asdf","asdfgh","asdfghjkl","zxcv","zxcvbn","zxcvbnm",
+            "qazwsx","wsxedc","1qaz","2wsx","3edc","4rfv","5tgb",
+            "1234","12345","123456","1234567","12345678","123456789",
+            "abcd","abcde","abcdef","abcdefg","abcdefgh"
+        ];
+        const lower = (pwd || "").toLowerCase();
+        return patterns.some(p => lower.includes(p));
+    }
+
+    function hasConsecutiveRepeats(pwd) {
+        return /(.)\1{2,}/.test(pwd || "");
+    }
+
+    function hasSequentialChars(pwd) {
+        // 3+ sequential chars anywhere: abc, 123, cba, 321
+        const s = pwd || "";
+        let asc = 0, desc = 0;
+        for (let i = 0; i < s.length - 1; i++) {
+            const diff = s.charCodeAt(i + 1) - s.charCodeAt(i);
+            if (diff === 1) asc++; else asc = 0;
+            if (diff === -1) desc++; else desc = 0;
+            if (asc >= 2 || desc >= 2) return true;
+        }
+        return false;
+    }
+
+    function isWordPlusNumbers(pwd) {
+        // e.g., password123, hello2024, 123hello
+        const s = pwd || "";
+        return /^[a-zA-Z]{3,}\d{1,4}$/.test(s) || /^\d{1,4}[a-zA-Z]{3,}$/.test(s);
+    }
+
+    function isAllSameCase(pwd) {
+        const letters = (pwd || "").replace(/[^a-zA-Z]/g, "");
+        if (!letters) return false;
+        return letters === letters.toLowerCase() || letters === letters.toUpperCase();
+    }
+
+    // ----------------------------
+    // Live strength (UI-only)
+    // ----------------------------
+    function calculateLiveStrength(pwd) {
+        const s = pwd || "";
+
+        if (!s) {
+            return {
+                score: 0,
+                label: "",
+                message: "Start typing to see live strength feedback.",
+                percent: 0,
+                bar: "linear-gradient(90deg, #64748b, #94a3b8)"
+            };
+        }
+
+        // Hard stop for very common passwords
+        if (isCommonPassword(s)) {
+            return {
+                score: 0,
+                label: "Very weak",
+                message: "This is a commonly used password. Avoid it entirely.",
+                percent: 6,
+                bar: "linear-gradient(90deg, #ef4444, #f87171)"
+            };
+        }
+
+        let score = 0;
+
+        // Length (big weight)
+        if (s.length >= 8) score += 1;
+        if (s.length >= 10) score += 1;
+        if (s.length >= 12) score += 1;
+        if (s.length >= 14) score += 1;
+        if (s.length >= 18) score += 1;
+
+        // Variety
+        const hasLower = /[a-z]/.test(s);
+        const hasUpper = /[A-Z]/.test(s);
+        const hasDigit = /\d/.test(s);
+        const hasSpecial = /[^A-Za-z0-9]/.test(s);
+
+        let variety = 0;
+        if (hasLower) variety++;
+        if (hasUpper) variety++;
+        if (hasDigit) variety++;
+        if (hasSpecial) variety++;
+
+        if (variety >= 2) score += 1;
+        if (variety >= 3) score += 1;
+        if (variety === 4) score += 1;
+
+        // Penalties for predictable patterns
+        const penalties = [];
+        if (hasKeyboardPattern(s)) { score -= 3; penalties.push("keyboard pattern"); }
+        if (hasSequentialChars(s)) { score -= 2; penalties.push("sequential characters"); }
+        if (hasConsecutiveRepeats(s)) { score -= 2; penalties.push("repeated characters"); }
+        if (isWordPlusNumbers(s)) { score -= 2; penalties.push("predictable word+number"); }
+        if (isAllSameCase(s) && s.length < 14) { score -= 1; penalties.push("no mixed case"); }
+        if (s.length < 8) { score -= 2; penalties.push("too short"); }
+
+        // Clamp
+        const maxScore = 8;
+        const clamped = Math.min(Math.max(score, 0), maxScore);
+        const percent = Math.max(6, (clamped / maxScore) * 100);
+
+        let label, message, bar;
+
+        if (clamped <= 1) {
+            label = "Very weak";
+            message = "Highly vulnerable. Add length and avoid patterns.";
+            bar = "linear-gradient(90deg, #ef4444, #f87171)";
+        } else if (clamped <= 2) {
+            label = "Weak";
+            message = "Easy to guess. Use 12+ characters and more variety.";
+            bar = "linear-gradient(90deg, #f97316, #fb923c)";
+        } else if (clamped <= 3) {
+            label = "Fair";
+            message = "Okay for low-risk use. Improve length and unpredictability.";
+            bar = "linear-gradient(90deg, #eab308, #facc15)";
+        } else if (clamped <= 5) {
+            label = "Strong";
+            message = "Good. Keep it unique and consider making it longer.";
+            bar = "linear-gradient(90deg, #22c55e, #4ade80)";
+        } else {
+            label = "Very strong";
+            message = "Excellent. Long, varied, and less predictable.";
+            bar = "linear-gradient(90deg, #10b981, #34d399)";
+        }
+
+        if (penalties.length && clamped < 5) {
+            message += " Issues: " + penalties.slice(0, 2).join(", ") + ".";
+        }
+
+        return { score: clamped, label, message, percent, bar };
+    }
+
+    // ----------------------------
+    // DOM wiring
+    // ----------------------------
+    const passwordInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("toggle-visibility");
+    const strengthFill = document.getElementById("strength-bar-fill");
+    const liveLabel = document.getElementById("live-strength-label");
 
     if (toggleBtn && passwordInput) {
-        toggleBtn.addEventListener('click', () => {
-            const isPassword = passwordInput.getAttribute('type') === 'password';
-            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
-            toggleBtn.textContent = isPassword ? 'Hide' : 'Show';
+        toggleBtn.addEventListener("click", () => {
+            const isPassword = passwordInput.getAttribute("type") === "password";
+            passwordInput.setAttribute("type", isPassword ? "text" : "password");
+            toggleBtn.textContent = isPassword ? "Hide" : "Show";
         });
+    }
 
-        passwordInput.addEventListener('input', () => {
-            const value = passwordInput.value || '';
-            let score = 0;
+    if (passwordInput && strengthFill && liveLabel) {
+        passwordInput.addEventListener("input", () => {
+            const r = calculateLiveStrength(passwordInput.value);
 
-            if (value.length >= 6) score++;
-            if (value.length >= 10) score++;
-            if (value.length >= 14) score++;
-            if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score++;
-            if (/\d/.test(value)) score++;
-            if (/[^A-Za-z0-9]/.test(value)) score++;
-
-            const clampedScore = Math.min(score, 5);
-            const percent = (clampedScore / 5) * 100;
-
-            if (!value) {
-                strengthFill.style.opacity = '0';
-                strengthFill.style.width = '0';
-                liveLabel.textContent = 'Start typing to see live strength feedback.';
+            if (!passwordInput.value) {
+                strengthFill.style.opacity = "0";
+                strengthFill.style.width = "0";
+                liveLabel.textContent = r.message;
                 return;
             }
 
-            strengthFill.style.opacity = '1';
-            strengthFill.style.width = percent + '%';
+            strengthFill.style.opacity = "1";
+            strengthFill.style.width = r.percent + "%";
+            strengthFill.style.background = r.bar;
 
-            if (clampedScore <= 1) {
-                liveLabel.innerHTML = '<strong>Very weak.</strong> Add length and mix upper, lower, numbers, and symbols.';
-            } else if (clampedScore === 2) {
-                liveLabel.innerHTML = '<strong>Weak.</strong> Better than nothing, but easy to guess. Aim for 12+ chars.';
-            } else if (clampedScore === 3) {
-                liveLabel.innerHTML = '<strong>Fair.</strong> Okay for low‑risk use, but can be improved.';
-            } else if (clampedScore === 4) {
-                liveLabel.innerHTML = '<strong>Strong.</strong> Solid choice, especially if unique to one account.';
-            } else {
-                liveLabel.innerHTML = '<strong>Very strong.</strong> Long, complex, and resilient.';
-            }
+            // UI message only (does not change your backend results)
+            liveLabel.innerHTML = "<strong>" + r.label + ".</strong> " + r.message;
         });
     }
 </script>
